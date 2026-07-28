@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Math 5C — Visual Reference</title>
+</head>
+<body>
+
+<style>
+:root{
+  --paper:#f5f6f8; --panel:#ffffff; --ink:#161a24; --ink-2:#4a5163; --ink-3:#7c8398;
+  --rule:#dfe2ea; --rule-2:#c8ccd8;
+  --accent:#5b46c4; --accent-soft:#ece9fa;
+  --rho:#0e8f6c; --phi:#d4621f; --theta:#2b64cd; --region:#7256cf;
+  --measure:66ch;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#11131a; --panel:#181b24; --ink:#e8eaf0; --ink-2:#a6adc0; --ink-3:#767d92;
+    --rule:#272b36; --rule-2:#3a4050;
+    --accent:#a495f2; --accent-soft:#221d3d;
+    --rho:#3fcfa2; --phi:#f5934f; --theta:#6ba1f5; --region:#a893f0;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11131a; --panel:#181b24; --ink:#e8eaf0; --ink-2:#a6adc0; --ink-3:#767d92;
+  --rule:#272b36; --rule-2:#3a4050;
+  --accent:#a495f2; --accent-soft:#221d3d;
+  --rho:#3fcfa2; --phi:#f5934f; --theta:#6ba1f5; --region:#a893f0;
+}
+:root[data-theme="light"]{
+  --paper:#f5f6f8; --panel:#ffffff; --ink:#161a24; --ink-2:#4a5163; --ink-3:#7c8398;
+  --rule:#dfe2ea; --rule-2:#c8ccd8;
+  --accent:#5b46c4; --accent-soft:#ece9fa;
+  --rho:#0e8f6c; --phi:#d4621f; --theta:#2b64cd; --region:#7256cf;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:900px; margin:0 auto; padding:clamp(1.5rem,4vw,3.5rem) clamp(1rem,4vw,2rem) 4rem;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:clamp(2rem,5vw,2.9rem); line-height:1.15; font-weight:500; margin:0 0 .6rem; letter-spacing:-.01em; text-wrap:balance;}
+h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:clamp(1.35rem,3vw,1.7rem); font-weight:500; margin:0 0 .35rem; letter-spacing:-.005em; text-wrap:balance;}
+h3{font-size:1rem; font-weight:600; margin:2rem 0 .5rem; letter-spacing:.01em;}
+p{margin:0 0 1rem; max-width:var(--measure); color:var(--ink-2);}
+p.lede{color:var(--ink); font-size:1.05rem;}
+strong{color:var(--ink); font-weight:600;}
+.eyebrow{font-size:.72rem; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); font-weight:600; margin:0 0 .5rem;}
+.meta{display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; font-size:.82rem; color:var(--ink-3); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:.7rem 0; margin:1.75rem 0 0;}
+.plate{background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:clamp(1rem,3vw,1.75rem); margin:1.25rem 0 2rem;}
+canvas{width:100%; display:block; touch-action:none; cursor:grab; border-radius:8px;}
+#cv1{max-width:460px; margin:0 auto;}
+.hint{font-size:.8rem; color:var(--ink-3); margin:.5rem 0 1.25rem;}
+.ctl{display:flex; align-items:center; gap:12px; margin:0 0 8px;}
+.ctl label{font-size:.86rem; min-width:104px; font-weight:500;}
+.ctl output{font-size:.86rem; min-width:82px; text-align:right;}
+input[type=range]{flex:1; -webkit-appearance:none; appearance:none; height:4px; border-radius:2px; background:var(--rule-2); outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:17px; height:17px; border-radius:50%; background:var(--accent); border:2px solid var(--panel); cursor:pointer;}
+input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; background:var(--accent); border:2px solid var(--panel); cursor:pointer;}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--accent-soft);}
+button{font:inherit; font-size:.82rem; padding:.35rem .8rem; border-radius:7px; border:1px solid var(--rule-2); background:transparent; color:var(--ink); cursor:pointer;}
+button:hover{border-color:var(--accent); color:var(--accent);}
+button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:.85rem 0 0;}
+.checks{display:flex; gap:1.25rem; flex-wrap:wrap; font-size:.86rem; color:var(--ink-2); margin:.85rem 0 0;}
+.checks label{display:flex; align-items:center; gap:7px; cursor:pointer;}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:1.25rem 0 0;}
+.stat{background:var(--paper); border-radius:9px; padding:.6rem .8rem;}
+.stat .k{font-size:.72rem; color:var(--ink-3); letter-spacing:.02em;}
+.stat .v{font-size:1.05rem; font-weight:600; margin-top:2px;}
+.legend{display:flex; gap:1.1rem; flex-wrap:wrap; font-size:.8rem; color:var(--ink-2); margin:0 0 1rem;}
+.legend i{display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle;}
+.tablewrap{overflow-x:auto; margin:.5rem 0 1.5rem; border:1px solid var(--rule); border-radius:11px;}
+table{border-collapse:collapse; width:100%; font-size:.88rem;}
+th,td{text-align:left; padding:.6rem .85rem; border-bottom:1px solid var(--rule); vertical-align:top;}
+th{font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); font-weight:600; background:var(--paper);}
+tr:last-child td{border-bottom:none;}
+.trap{border-left:3px solid var(--accent); border-radius:0; padding:.15rem 0 .15rem 1rem; margin:1rem 0; max-width:var(--measure);}
+.trap p{margin:0 0 .4rem;}
+footer{margin-top:3rem; padding-top:1.25rem; border-top:1px solid var(--rule); font-size:.8rem; color:var(--ink-3);}
+@media (pointer:coarse){ canvas{touch-action:pan-y;} }
+@media (max-width:540px){
+  .ctl label{min-width:72px; font-size:.8rem;}
+  .ctl output{min-width:70px; font-size:.8rem;}
+  .plate{padding:.9rem;}
+  body{font-size:15px;}
+}
+</style>
+
+<div class="wrap">
+
+<p class="eyebrow">Math 5C · multivariable calculus</p>
+<h1 class="serif">Two things that are easier to rotate than to read</h1>
+<p class="lede">A vector spans a plane, and φ is not the angle you think it is. Both are stubborn on paper and obvious once the picture turns. Drag either figure to rotate it; the sliders are live.</p>
+
+<div class="meta">
+  <span>Sections 2.1–2.2, 5.5</span>
+  <span>Built for exam 4 review</span>
+  <span>Drag to rotate · sliders are live</span>
+</div>
+
+<h3>Figure 1 · §2.1–2.2</h3>
+<h2 class="serif">What it means for vectors to span</h2>
+<p>The triangle with corners A(1, 0, 0), B(0, −2, 0), C(0, 0, 4). Every point on it is a weighted blend of the three corners, and the same point is also “stand at A, then walk along two fixed directions.” The arrows show the second reading.</p>
+
+<div class="plate">
+  <canvas id="cv1" aria-label="Rotatable 3D triangle with vertices A, B and C, showing a point built head to tail from A plus u times B minus A plus v times C minus A"></canvas>
+  <p class="hint">Drag the figure to rotate it.</p>
+
+  <div class="legend">
+    <span><i style="background:var(--rho)"></i>O to A, the base point</span>
+    <span><i style="background:var(--theta)"></i>u(B − A)</span>
+    <span><i style="background:var(--phi)"></i>v(C − A)</span>
+  </div>
+
+  <div class="ctl"><label for="u1">u (toward B)</label><input type="range" id="u1" min="-0.25" max="1.25" step="0.01" value="0.30"><output class="mono" id="uo1">0.30</output></div>
+  <div class="ctl"><label for="v1">v (toward C)</label><input type="range" id="v1" min="-0.25" max="1.25" step="0.01" value="0.35"><output class="mono" id="vo1">0.35</output></div>
+
+  <div class="checks">
+    <label><input type="checkbox" id="free1"> let u, v leave the triangle</label>
+    <label><input type="checkbox" id="grid1" checked> show the plane it spans</label>
+    <button id="rs1">Reset view</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><div class="k">A-weight = 1 − u − v</div><div class="v mono" id="wa1" style="color:var(--rho)">0.35</div></div>
+    <div class="stat"><div class="k">B-weight = u</div><div class="v mono" id="wb1" style="color:var(--theta)">0.30</div></div>
+    <div class="stat"><div class="k">C-weight = v</div><div class="v mono" id="wc1" style="color:var(--phi)">0.35</div></div>
+    <div class="stat"><div class="k">point r(u, v)</div><div class="v mono" id="rp1" style="font-size:.92rem">(0, 0, 0)</div></div>
+  </div>
+</div>
+
+<p><strong>The two forms are the same statement.</strong> r = (1 − u − v)A + uB + vC is a weighted average of three corners, weights summing to 1. Rearranged, r = A + u(B − A) + v(C − A) is one base point plus two independent directions. The second form is what “span” means: B − A and C − A are the spanning vectors, u and v say how far along each.</p>
+
+<p>Two direction arrows sweep a flat sheet, never a volume — that is why this is a plane and not all of 3-space. Untick the constraint and the point leaves the shaded triangle but stays glued to the plane. The triangle is only the corner of that plane where all three weights are non-negative.</p>
+
+<h3>Figure 2 · §5.5</h3>
+<h2 class="serif">ρ, φ, θ and what φ actually measures</h2>
+<p>φ is latitude measured down from the north pole, not up from the equator. It is the angle between the +z-axis and the arrow pointing at your point: φ = 0 is straight up, φ = π/2 is level with the origin, φ = π is straight down. θ is separate — once you have tipped over by φ, θ says which compass direction you swung to.</p>
+
+<div class="plate">
+  <canvas id="cv2" aria-label="Rotatable 3D spherical coordinate system showing a point at radius rho, polar angle phi from the z-axis and azimuth theta, with the region carved out by the current phi and theta bounds"></canvas>
+  <p class="hint">Drag the figure to rotate it.</p>
+
+  <div class="legend">
+    <span><i style="background:var(--rho)"></i>ρ, distance from O</span>
+    <span><i style="background:var(--phi)"></i>φ, down from +z</span>
+    <span><i style="background:var(--theta)"></i>θ, around z</span>
+    <span><i style="background:var(--region)"></i>the region your bounds carve out</span>
+  </div>
+
+  <div class="ctl"><label for="s_rho" style="color:var(--rho)">ρ</label><input type="range" id="s_rho" min="0.2" max="2" step="0.01" value="2"><output class="mono" id="o_rho">2.00</output></div>
+  <div class="ctl"><label for="s_phi" style="color:var(--phi)">φ</label><input type="range" id="s_phi" min="0" max="3.1416" step="0.01" value="0.9"><output class="mono" id="o_phi">52°</output></div>
+  <div class="ctl"><label for="s_th" style="color:var(--theta)">θ</label><input type="range" id="s_th" min="0" max="6.2832" step="0.01" value="0.9"><output class="mono" id="o_th">52°</output></div>
+
+  <p class="eyebrow" style="margin:1.25rem 0 .5rem;">the region — upper limits of the bounds</p>
+  <div class="ctl"><label for="s_pmax">φ goes 0 →</label><input type="range" id="s_pmax" min="0.05" max="3.1416" step="0.01" value="1.5708"><output class="mono" id="o_pmax">π/2</output></div>
+  <div class="ctl"><label for="s_tmax">θ goes 0 →</label><input type="range" id="s_tmax" min="0.05" max="6.2832" step="0.01" value="6.2832"><output class="mono" id="o_tmax">2π</output></div>
+
+  <div class="row">
+    <button data-p="1.5708" data-t="6.2832">Upper hemisphere</button>
+    <button data-p="3.1416" data-t="6.2832">Full ball</button>
+    <button data-p="0.7854" data-t="6.2832">Ice-cream cone</button>
+    <button data-p="1.5708" data-t="3.1416">Quarter, y ≥ 0</button>
+  </div>
+
+  <div class="checks">
+    <label><input type="checkbox" id="surf" checked> show the three surfaces through the point</label>
+    <button id="rs2">Reset view</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><div class="k">the point (x, y, z)</div><div class="v mono" id="o_xyz" style="font-size:.92rem">(0, 0, 0)</div></div>
+    <div class="stat"><div class="k">r = ρ sin φ, out from the z-axis</div><div class="v mono" id="o_r" style="color:var(--phi)">0.00</div></div>
+    <div class="stat"><div class="k">z = ρ cos φ, height</div><div class="v mono" id="o_z" style="color:var(--region)">0.00</div></div>
+    <div class="stat"><div class="k">region bounds</div><div class="v mono" id="o_bnd" style="font-size:.82rem">—</div></div>
+  </div>
+</div>
+
+<p><strong>Hold one coordinate fixed and you get a surface.</strong> That is the fastest way to read any set of spherical bounds: each inequality is a solid trapped between two of these.</p>
+
+<div class="tablewrap">
+<table>
+<tr><th>Held fixed</th><th>Surface you get</th><th>Why</th></tr>
+<tr><td class="mono">ρ = c</td><td>sphere of radius c</td><td>every point the same distance from the origin</td></tr>
+<tr><td class="mono">φ = c</td><td>cone with its tip at O</td><td>tipped the same amount from +z, swung the whole way around</td></tr>
+<tr><td class="mono">θ = c</td><td>vertical half-plane</td><td>one compass bearing, every height and distance</td></tr>
+</table>
+</div>
+
+<p>The cone is the one worth staring at. φ = π/4 is not a slice or a plane, it is a whole cone opening downward from the origin. As φ → π/2 the cone flattens into the xy-plane; past π/2 it opens downward. Set the φ limit in Figure 2 and watch the violet solid change shape.</p>
+
+<h3>Reading the bounds</h3>
+<div class="tablewrap">
+<table>
+<tr><th>Region</th><th>ρ</th><th>φ</th><th>θ</th></tr>
+<tr><td>Ball of radius a</td><td class="mono">0 → a</td><td class="mono">0 → π</td><td class="mono">0 → 2π</td></tr>
+<tr><td>Upper hemisphere, z ≥ 0</td><td class="mono">0 → a</td><td class="mono">0 → π/2</td><td class="mono">0 → 2π</td></tr>
+<tr><td>Cone φ ≤ π/4, capped by the sphere</td><td class="mono">0 → a</td><td class="mono">0 → π/4</td><td class="mono">0 → 2π</td></tr>
+<tr><td>Quarter ball, y ≥ 0 and z ≥ 0</td><td class="mono">0 → a</td><td class="mono">0 → π/2</td><td class="mono">0 → π</td></tr>
+<tr><td>Shell between two spheres</td><td class="mono">a → b</td><td class="mono">0 → π</td><td class="mono">0 → 2π</td></tr>
+</table>
+</div>
+
+<p>The conversions, for reference: x = ρ sin φ cos θ, y = ρ sin φ sin θ, z = ρ cos φ, with ρ² = x² + y² + z² and the volume element dV = ρ² sin φ dρ dφ dθ.</p>
+
+<h3>Three traps</h3>
+<div class="trap">
+<p><strong>r is not ρ.</strong> In cylindrical form r = ρ sin φ is the distance out from the z-axis; ρ is the distance from the origin. In Figure 2 they are two different segments and agree only at φ = π/2. A polar equation like r = 2 sin φ is about the first one.</p>
+<p><strong>φ stops at π, θ runs to 2π.</strong> Tipping past π would come back up the far side and double-cover the sphere. The full sweep around is θ's job, not φ's.</p>
+<p><strong>sin φ ≥ 0 on 0 ≤ φ ≤ π</strong>, so the sin φ in dV never needs absolute value bars — that is a consequence of φ's restricted range, not a coincidence.</p>
+</div>
+
+<p>And the hemisphere itself, decoded: z = ρ cos φ and ρ &gt; 0, so z ≥ 0 forces cos φ ≥ 0, which happens exactly on 0 ≤ φ ≤ π/2. That inequality carries no other information. It is the top half of the ball and nothing more.</p>
+
+<footer>Math 5C visual reference · built by Kristen Ho · figures are live, drag to rotate</footer>
+
+</div>
+
+<script>
+(function(){
+  function tok(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  function scene(cvId, W0, H0, render){
+    var cv = document.getElementById(cvId), ctx = cv.getContext('2d');
+    var yaw = 0.60, pit = 0.30, k = 1;
+    var state = {};
+
+    function fit(){
+      var d = window.devicePixelRatio || 1;
+      var w = cv.clientWidth || W0;
+      k = w / W0;
+      cv.width = Math.round(w * d);
+      cv.height = Math.round(w * d * H0 / W0);
+      cv.style.height = (w * H0 / W0) + 'px';
+      ctx.setTransform(d * k, 0, 0, d * k, 0, 0);
+    }
+
+    state.P = function(p){
+      var ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit);
+      var x1 = p[0]*ca - p[1]*sa, y1 = p[0]*sa + p[1]*ca;
+      return [state.CX + x1*state.S, state.CY - (y1*sp + p[2]*cp)*state.S];
+    };
+    state.clear = function(){ ctx.clearRect(0, 0, W0, H0); };
+    state.frame = function(pts, pad){
+      var ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit);
+      var ax = 1e9, bx = -1e9, ay = 1e9, by = -1e9;
+      for (var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        var rx = p[0]*ca - p[1]*sa;
+        var ry = -((p[0]*sa + p[1]*ca)*sp + p[2]*cp);
+        if (rx < ax) ax = rx; if (rx > bx) bx = rx;
+        if (ry < ay) ay = ry; if (ry > by) by = ry;
+      }
+      var iw = W0 - 2*pad, ih = H0 - 2*pad;
+      state.S = Math.min(iw / Math.max(bx-ax, 0.001), ih / Math.max(by-ay, 0.001));
+      state.CX = pad - ax*state.S + (iw - (bx-ax)*state.S)/2;
+      state.CY = pad - ay*state.S + (ih - (by-ay)*state.S)/2;
+    };
+    state.line = function(a, b, col, w, dash, alpha){
+      ctx.save(); ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.restore();
+    };
+    state.poly = function(pts, col, w, alpha, dash){
+      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = w;
+      ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke(); ctx.restore();
+    };
+    state.arrow = function(a, b, col, w){
+      var dx = b[0]-a[0], dy = b[1]-a[1], L = Math.hypot(dx, dy);
+      if (L < 2) return;
+      var hl = Math.min(11, L*0.4), ux = dx/L, uy = dy/L;
+      state.line(a, [b[0]-ux*hl*0.8, b[1]-uy*hl*0.8], col, w);
+      ctx.save(); ctx.fillStyle = col; ctx.beginPath();
+      ctx.moveTo(b[0], b[1]);
+      ctx.lineTo(b[0]-ux*hl + uy*hl*0.36, b[1]-uy*hl - ux*hl*0.36);
+      ctx.lineTo(b[0]-ux*hl - uy*hl*0.36, b[1]-uy*hl + ux*hl*0.36);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    };
+    state.dot = function(p, col, r){
+      ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.2832); ctx.fill(); ctx.restore();
+    };
+    state.txt = function(s, p, col, dx, dy, size){
+      ctx.save(); ctx.fillStyle = col;
+      ctx.font = (size || 13) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(s, p[0]+dx, p[1]+dy); ctx.restore();
+    };
+    state.patch = function(f, u0, u1, v0, v1, nu, nv, col){
+      ctx.save();
+      for (var i = 0; i < nu; i++){
+        for (var j = 0; j < nv; j++){
+          var ua = u0 + (u1-u0)*i/nu, ub = u0 + (u1-u0)*(i+1)/nu;
+          var va = v0 + (v1-v0)*j/nv, vb = v0 + (v1-v0)*(j+1)/nv;
+          var q = [state.P(f(ua,va)), state.P(f(ub,va)), state.P(f(ub,vb)), state.P(f(ua,vb))];
+          ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]);
+          for (var m = 1; m < 4; m++) ctx.lineTo(q[m][0], q[m][1]);
+          ctx.closePath();
+          ctx.globalAlpha = 0.10; ctx.fillStyle = col; ctx.fill();
+          ctx.globalAlpha = 0.34; ctx.strokeStyle = col; ctx.lineWidth = 0.6; ctx.stroke();
+        }
+      }
+      ctx.restore();
+    };
+    state.curve = function(f, t0, t1, n, col, w, alpha, dash){
+      var pts = [];
+      for (var i = 0; i <= n; i++) pts.push(state.P(f(t0 + (t1-t0)*i/n)));
+      state.poly(pts, col, w, alpha, dash);
+    };
+    state.fill = function(pts, col, alpha){
+      ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    };
+
+    function go(){ fit(); state.clear(); render(state); }
+    go.reset = function(){ yaw = 0.60; pit = 0.30; go(); };
+
+    var drag = false, lx = 0, ly = 0;
+    cv.addEventListener('pointerdown', function(e){
+      drag = true; lx = e.clientX; ly = e.clientY;
+      cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing';
+    });
+    cv.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      yaw += (e.clientX - lx) * 0.01;
+      pit = Math.max(-1.45, Math.min(1.45, pit + (e.clientY - ly) * 0.01));
+      lx = e.clientX; ly = e.clientY; go();
+    });
+    cv.addEventListener('pointerup', function(){ drag = false; cv.style.cursor = 'grab'; });
+    cv.addEventListener('pointercancel', function(){ drag = false; cv.style.cursor = 'grab'; });
+
+    window.addEventListener('resize', go);
+    new MutationObserver(go).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class','style']});
+    return go;
+  }
+
+  function g(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat(g(id).value); }
+  function fmt(n){ return (Math.abs(n) < 0.005 ? 0 : n).toFixed(2).replace('-', '−'); }
+
+  var A = [1,0,0], B = [0,-2,0], C = [0,0,4];
+  var e1 = [B[0]-A[0], B[1]-A[1], B[2]-A[2]];
+  var e2 = [C[0]-A[0], C[1]-A[1], C[2]-A[2]];
+  function tri(u, v){
+    return [A[0] + u*e1[0] + v*e2[0], A[1] + u*e1[1] + v*e2[1], A[2] + u*e1[2] + v*e2[2]];
+  }
+
+  var GLO = -0.25, GHI = 1.25;
+  var FRAME1 = [[0,0,0],[1.7,0,0],[0,-2.8,0],[0,0,4.7],A,B,C,
+    tri(GLO,GLO), tri(GHI,GLO), tri(GLO,GHI), tri(GHI,GHI)];
+
+  var draw1 = scene('cv1', 460, 560, function(s){
+    s.frame(FRAME1, 40);
+    var INK = tok('--ink'), MUT = tok('--ink-3');
+    var GRN = tok('--rho'), BLU = tok('--theta'), ORG = tok('--phi'), RED = tok('--accent');
+    var u = num('u1'), v = num('v1');
+    var O = s.P([0,0,0]);
+
+    s.line(O, s.P([1.7,0,0]), MUT, 1, [4,4]);
+    s.line(O, s.P([0,-2.8,0]), MUT, 1, [4,4]);
+    s.line(O, s.P([0,0,4.7]), MUT, 1, [4,4]);
+    s.txt('x', s.P([1.7,0,0]), MUT, 6, 4);
+    s.txt('y', s.P([0,-2.8,0]), MUT, 6, 4);
+    s.txt('z', s.P([0,0,4.7]), MUT, 4, -4);
+
+    if (g('grid1').checked){
+      for (var i = 0; i <= 6; i++){
+        var t = GLO + (GHI-GLO)*i/6;
+        s.poly([s.P(tri(t,GLO)), s.P(tri(t,GHI))], BLU, 1, 0.28, [3,4]);
+        s.poly([s.P(tri(GLO,t)), s.P(tri(GHI,t))], ORG, 1, 0.28, [3,4]);
+      }
+    }
+
+    var pA = s.P(A), pB = s.P(B), pC = s.P(C);
+    s.fill([pA, pB, pC], BLU, 0.14);
+    s.poly([pA, pB, pC, pA], INK, 1.4, 0.9);
+
+    s.arrow(O, pA, GRN, 2.4);
+    s.txt('A (1, 0, 0)', pA, GRN, 8, 16);
+    s.txt('B (0, −2, 0)', pB, INK, 8, 14);
+    s.txt('C (0, 0, 4)', pC, INK, 8, -8);
+    s.txt('O', O, MUT, -16, 14);
+
+    var pM1 = s.P(tri(u, 0)), pM2 = s.P(tri(u, v));
+    s.arrow(pA, pM1, BLU, 2.6);
+    s.arrow(pM1, pM2, ORG, 2.6);
+    s.line(O, pM2, RED, 1.4, [5,4]);
+    s.dot(pM2, RED, 5);
+    s.txt('r', pM2, RED, 9, -8);
+    if (Math.abs(u) > 0.04) s.txt('u(B−A)', [(pA[0]+pM1[0])/2, (pA[1]+pM1[1])/2], BLU, 6, -6);
+    if (Math.abs(v) > 0.04) s.txt('v(C−A)', [(pM1[0]+pM2[0])/2, (pM1[1]+pM2[1])/2], ORG, 8, 2);
+
+    var r = tri(u, v);
+    g('uo1').textContent = u.toFixed(2);
+    g('vo1').textContent = v.toFixed(2);
+    g('wa1').textContent = (1-u-v).toFixed(2);
+    g('wb1').textContent = u.toFixed(2);
+    g('wc1').textContent = v.toFixed(2);
+    g('rp1').textContent = '(' + r.map(fmt).join(', ') + ')';
+  });
+
+  function clamp1(){
+    if (g('free1').checked) return;
+    var su = g('u1'), sv = g('v1');
+    var u = Math.max(0, parseFloat(su.value)), v = Math.max(0, parseFloat(sv.value));
+    if (u + v > 1){ if (document.activeElement === su) v = 1 - u; else u = 1 - v; }
+    su.value = u; sv.value = v;
+  }
+  ['u1','v1'].forEach(function(id){ g(id).addEventListener('input', function(){ clamp1(); draw1(); }); });
+  g('free1').addEventListener('change', function(){ clamp1(); draw1(); });
+  g('grid1').addEventListener('change', draw1);
+  g('rs1').addEventListener('click', function(){ draw1.reset ? draw1.reset() : draw1(); });
+
+  var TAU = Math.PI * 2, RMAX = 2;
+  function sph(r, ph, th){
+    return [r*Math.sin(ph)*Math.cos(th), r*Math.sin(ph)*Math.sin(th), r*Math.cos(ph)];
+  }
+  function piFmt(x){
+    if (x < 0.02) return '0';
+    var d = [1,2,3,4,6,8,12], t = x/Math.PI;
+    for (var i = 0; i < d.length; i++){
+      var n = t*d[i];
+      if (Math.abs(n - Math.round(n)) < 0.012 && Math.round(n) >= 1){
+        n = Math.round(n);
+        var num2 = (n === 1 ? 'π' : n + 'π');
+        return d[i] === 1 ? num2 : num2 + '/' + d[i];
+      }
+    }
+    return t.toFixed(2) + 'π';
+  }
+  function deg(x){ return Math.round(x*180/Math.PI) + '°'; }
+
+  var FRAME2 = [[2.9,0,0],[-2.9,0,0],[0,2.9,0],[0,-2.9,0],[0,0,2.9],[0,0,-2.9]];
+
+  var draw2 = scene('cv2', 680, 500, function(s){
+    s.frame(FRAME2, 30);
+    var INK = tok('--ink'), MUT = tok('--ink-3');
+    var GRN = tok('--rho'), ORG = tok('--phi'), BLU = tok('--theta'), VIO = tok('--region');
+    var rho = num('s_rho'), phi = num('s_phi'), th = num('s_th');
+    var pmax = num('s_pmax'), tmax = num('s_tmax');
+    var O = s.P([0,0,0]);
+
+    s.line(O, s.P([2.7,0,0]), MUT, 1, [4,4]);
+    s.line(O, s.P([0,2.7,0]), MUT, 1, [4,4]);
+    s.line(O, s.P([0,0,2.7]), MUT, 1.4, []);
+    s.line(O, s.P([0,0,-2.5]), MUT, 1, [4,4]);
+    s.txt('x', s.P([2.7,0,0]), MUT, 6, 4);
+    s.txt('y', s.P([0,2.7,0]), MUT, 6, 4);
+    s.txt('z', s.P([0,0,2.7]), MUT, 4, -6);
+
+    s.patch(function(a,b){ return sph(RMAX, a, b); }, 0, pmax, 0, tmax, 9, 22, VIO);
+    if (pmax < Math.PI - 0.03)
+      s.patch(function(a,b){ return sph(a, pmax, b); }, 0.001, RMAX, 0, tmax, 4, 22, VIO);
+    if (tmax < TAU - 0.03){
+      s.patch(function(a,b){ return sph(a, b, 0); }, 0.001, RMAX, 0, pmax, 4, 9, VIO);
+      s.patch(function(a,b){ return sph(a, b, tmax); }, 0.001, RMAX, 0, pmax, 4, 9, VIO);
+    }
+
+    if (g('surf').checked){
+      s.curve(function(t){ return sph(rho, Math.PI/2, t); }, 0, TAU, 60, GRN, 1, 0.45, [3,3]);
+      s.curve(function(t){ return sph(rho, t, th); }, 0, TAU, 60, GRN, 1, 0.45, [3,3]);
+      s.curve(function(t){ return sph(rho, t, th + Math.PI/2); }, 0, TAU, 60, GRN, 1, 0.3, [3,3]);
+      s.curve(function(t){ return sph(RMAX, phi, t); }, 0, TAU, 60, ORG, 1.4, 0.7);
+      for (var i = 0; i < 16; i++) s.line(O, s.P(sph(RMAX, phi, i*TAU/16)), ORG, 0.8, [3,4], 0.32);
+      for (var j = 0; j <= 6; j++) s.line(O, s.P(sph(RMAX, j*Math.PI/6, th)), BLU, 0.8, [3,4], 0.28);
+      s.curve(function(t){ return sph(RMAX, t, th); }, 0, Math.PI, 40, BLU, 1.2, 0.55);
+    }
+
+    var Q = sph(rho, phi, th), pQ = s.P(Q), pF = s.P([Q[0], Q[1], 0]);
+    s.curve(function(t){ return sph(0.85, t, th); }, 0, phi, 30, ORG, 2.6, 1);
+    s.txt('φ', s.P(sph(1.0, phi/2, th)), ORG, -4, -4, 16);
+    s.curve(function(t){ return [0.65*Math.cos(t), 0.65*Math.sin(t), 0]; }, 0, th, 40, BLU, 2.6, 1);
+    s.txt('θ', s.P([0.85*Math.cos(th/2), 0.85*Math.sin(th/2), 0]), BLU, -4, 6, 16);
+
+    s.line(pQ, pF, MUT, 1.2, [4,4], 0.9);
+    s.line(O, pF, ORG, 1.6, [6,4], 0.9);
+    s.line(s.P([0,0,Q[2]]), pQ, VIO, 1.2, [4,4], 0.7);
+    s.arrow(O, pQ, GRN, 2.8);
+    s.txt('ρ', s.P(sph(rho*0.55, phi, th)), GRN, 8, -6, 15);
+    s.txt('r', s.P([Q[0]*0.5, Q[1]*0.5, 0]), ORG, 2, 16, 14);
+    s.txt('z', s.P([0,0,Q[2]*0.5]), VIO, -16, 2, 14);
+    s.dot(pQ, GRN, 5.5);
+    s.dot(pF, MUT, 3);
+    s.txt('(x, y, z)', pQ, INK, 10, -9);
+    s.txt('O', O, MUT, -16, 14);
+
+    g('o_rho').textContent = rho.toFixed(2);
+    g('o_phi').textContent = piFmt(phi) + '  ' + deg(phi);
+    g('o_th').textContent = piFmt(th) + '  ' + deg(th);
+    g('o_pmax').textContent = piFmt(pmax);
+    g('o_tmax').textContent = piFmt(tmax);
+    g('o_xyz').textContent = '(' + Q.map(fmt).join(', ') + ')';
+    g('o_r').textContent = (rho*Math.sin(phi)).toFixed(2);
+    g('o_z').textContent = fmt(rho*Math.cos(phi));
+    g('o_bnd').textContent = '0 ≤ ρ ≤ 2, 0 ≤ φ ≤ ' + piFmt(pmax) + ', 0 ≤ θ ≤ ' + piFmt(tmax);
+  });
+
+  ['s_rho','s_phi','s_th','s_pmax','s_tmax'].forEach(function(id){ g(id).addEventListener('input', draw2); });
+  g('surf').addEventListener('change', draw2);
+  g('rs2').addEventListener('click', function(){ draw2.reset ? draw2.reset() : draw2(); });
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-p]'), function(b){
+    b.addEventListener('click', function(){
+      g('s_pmax').value = b.dataset.p; g('s_tmax').value = b.dataset.t; draw2();
+    });
+  });
+
+  clamp1(); draw1(); draw2();
+})();
+</script>
+</body>
+</html>
